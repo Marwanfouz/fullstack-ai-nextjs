@@ -1,8 +1,9 @@
+import type { Locale } from '@/i18n/config'
 import { prisma } from '@/utils/db'
 import { currentUser } from '@clerk/nextjs/server'
 import { redirect } from 'next/navigation'
 
-const createNewUser = async () => {
+const createNewUser = async (lang: Locale) => {
   const user = await currentUser()
 
   if (user) {
@@ -21,12 +22,12 @@ const createNewUser = async () => {
       })
     }
   }
-  redirect('/journal')
+  redirect(`/${lang}/journal`)
 }
 
-const NewUser = async () => {
-  await createNewUser()
-  return <div>hi</div>
+const NewUser = async ({ params }: { params: { lang: Locale } }) => {
+  await createNewUser(params.lang)
+  return null
 }
 
 export default NewUser

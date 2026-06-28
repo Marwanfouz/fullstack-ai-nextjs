@@ -1,6 +1,7 @@
 import { analyze } from '@/utils/ai'
 import { getUserFromClerkID } from '@/utils/auth'
 import { prisma } from '@/utils/db'
+import { revalidatePath } from 'next/cache'
 import { NextResponse } from 'next/server'
 
 export const PATCH = async (
@@ -36,4 +37,24 @@ export const PATCH = async (
   })
 
   return NextResponse.json({ data: { ...updatedEntry, analysis: update } })
+}
+
+export const DELETE = async (
+  _request: Request,
+  { params }: { params: { id: string } }
+) => {
+  const user = await getUserFromClerkID()
+
+  await prisma.journalEntry.delete({
+    where: {
+      userId_id: {
+        userId: user.id,
+        id: params.id,
+      },
+    },
+  })
+
+  revalidatePath('/journal')
+
+  return NextResponse.json({ data: { id: params.id } })
 }

@@ -1,0 +1,61 @@
+{
+  "common": {
+    "appName": "MOOD",
+    "loading": "Loading...",
+    "saving": "Saving...",
+    "saved": "Saved",
+    "delete": "Delete",
+    "deleting": "Deleting...",
+    "confirmDelete": "Delete this entry? This cannot be undone.",
+    "cancel": "Cancel"
+  },
+  "nav": {
+    "journals": "Journals",
+    "history": "History"
+  },
+  "home": {
+    "title": "The best Journal app, period.",
+    "subtitle": "This is the best app for tracking your mood throughout your life. All you have to do is be honest.",
+    "cta": "Get started"
+  },
+  "journal": {
+    "title": "Journals",
+    "newEntry": "New Entry",
+    "creating": "Creating...",
+    "empty": "No entries yet. Write your first one!",
+    "noResults": "No entries match your filters.",
+    "searchPlaceholder": "Search entries...",
+    "count": "{count} entries"
+  },
+  "question": {
+    "placeholder": "Ask a question about your journal...",
+    "ask": "Ask",
+    "thinking": "Thinking...",
+    "error": "Something went wrong. Please try again.",
+    "empty": "Ask anything about your entries and the AI will answer based on what you've written."
+  },
+  "analysis": {
+    "title": "Analysis",
+    "summary": "Summary",
+    "subject": "Subject",
+    "mood": "Mood",
+    "negative": "Negative",
+    "sentiment": "Sentiment",
+    "true": "Yes",
+    "false": "No"
+  },
+  "history": {
+    "title": "History",
+    "avgSentiment": "Average sentiment",
+    "totalEntries": "Total entries",
+    "thisWeek": "This week",
+    "streak": "Day streak",
+    "positiveDays": "Positive entries",
+    "moodTrend": "Mood over time",
+    "moodDistribution": "Mood distribution",
+    "noData": "Write a few entries to see your mood trends here.",
+    "positive": "Positive",
+    "neutral": "Neutral",
+    "negative": "Negative"
+  }
+}

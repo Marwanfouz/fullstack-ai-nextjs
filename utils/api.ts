@@ -27,6 +27,19 @@ export const createNewEntry = async () => {
   }
 }
 
+export const deleteEntry = async (id: string) => {
+  const res = await fetch(
+    new Request(createUrl(`/api/journal/${id}`), {
+      method: 'DELETE',
+    })
+  )
+  if (res.ok) {
+    const data = await res.json()
+    return data.data
+  }
+  throw new Error('Failed to delete entry')
+}
+
 export const askQuestion = async (question: string) => {
   const res = await fetch(
     new Request(createUrl('/api/question'), {
@@ -34,8 +47,9 @@ export const askQuestion = async (question: string) => {
       body: JSON.stringify({ question })
     })
   )
-  if (res.ok) {
-    const data = await res.json()
-    return data.data
+  if (!res.ok) {
+    throw new Error('Failed to get an answer')
   }
+  const data = await res.json()
+  return data.data
 }

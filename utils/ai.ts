@@ -54,7 +54,7 @@ export const analyze = async (content: string) => {
   const prompt = await getPrompt(content)
   const model = new ChatGoogleGenerativeAI({
     temperature: 0,
-    model: 'gemini-1.5-flash',
+    model: 'gemini-2.5-flash',
     maxOutputTokens: 2048,
 
   })
@@ -79,11 +79,13 @@ export const qa = async (question, entries) => {
 
   const model = new ChatGoogleGenerativeAI({
     temperature: 0,
-    model: 'gemini-1.5-flash',
+    model: 'gemini-2.5-flash',
     maxOutputTokens: 2048,
   })
   const chain = loadQARefineChain(model)
-  const embeddings = new GoogleGenerativeAIEmbeddings()
+  const embeddings = new GoogleGenerativeAIEmbeddings({
+    model: 'gemini-embedding-001',
+  })
   const store = await MemoryVectorStore.fromDocuments(docs, embeddings)
   const relevantDocs = await store.similaritySearch(question)
   const res = await chain.call({

@@ -40,8 +40,17 @@ const HistoryChart = ({ data }) => {
           strokeWidth={2}
           activeDot={{ r: 8 }}
         />
-        <XAxis dataKey="updatedAt" />
-        <YAxis />
+        <XAxis
+          dataKey="updatedAt"
+          tickFormatter={(value) =>
+            new Date(value).toLocaleDateString(undefined, {
+              month: 'short',
+              day: 'numeric',
+            })
+          }
+          minTickGap={24}
+        />
+        <YAxis domain={[-10, 10]} />
         <Tooltip content={<CustomTooltip />} />
       </LineChart>
     </ResponsiveContainer>
