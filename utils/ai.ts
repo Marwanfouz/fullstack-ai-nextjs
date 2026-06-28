@@ -2,7 +2,7 @@ import { ChatGoogleGenerativeAI } from '@langchain/google-genai'
 import { StructuredOutputParser } from '@langchain/core/output_parsers'
 import { PromptTemplate } from '@langchain/core/prompts'
 import { Document } from '@langchain/core/documents'
-import { loadQARefineChain } from 'langchain/chains'
+import { loadQAStuffChain } from 'langchain/chains'
 import { MemoryVectorStore } from 'langchain/vectorstores/memory'
 import { GoogleGenerativeAIEmbeddings } from '@langchain/google-genai'
 import z from 'zod'
@@ -82,15 +82,17 @@ export const qa = async (question, entries) => {
     model: 'gemini-2.5-flash',
     maxOutputTokens: 2048,
   })
-  const chain = loadQARefineChain(model)
+  // "stuff" runs a single LLM call with the relevant docs, which is far faster
+  // than the "refine" chain (one call per doc) and avoids serverless timeouts.
+  const chain = loadQAStuffChain(model)
   const embeddings = new GoogleGenerativeAIEmbeddings({
     model: 'gemini-embedding-001',
   })
   const store = await MemoryVectorStore.fromDocuments(docs, embeddings)
-  const relevantDocs = await store.similaritySearch(question)
+  const relevantDocs = await store.similaritySearch(question, 4)
   const res = await chain.call({
     input_documents: relevantDocs,
     question,
   })
-  return res.output_text
+  return res.text ?? res.output_text
 }
